@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Percorsi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        #container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            max-width: 500px;
+            width: 90%;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <h2 id="title">Benvenuto! Scegli il tuo percorso:</h2>
+
+    <div id="start">
+        <button onclick="startPath(1)">Percorso 1</button>
+        <button onclick="startPath(2)">Percorso 2</button>
+    </div>
+
+    <div id="question" style="display:none;">
+        <p id="questionText"></p>
+        <div id="options"></div>
+    </div>
+
+    <div id="surprise" style="display:none;">
+        <h2>🎉 Sorpresa! 🎉</h2>
+        <p>Ah, per scoprire la sorpresa devi chiedere una lettera a Sebastian.</p>
+    </div>
+</div>
+
+<script>
+    const paths = {
+        1: [
+            {q: "Qual e' un sapore che ti fa subito sorridere?", options: ["Dolce", "Salato"]},
+            {q: "Quando assaggi qualcosa di nuovo, cosa noti per primo?", options: ["Il sapore", "La consistenza"]},
+            {q: "Se creassi una consistenza perfetta in un piatto, come la chiameresti?", options: ["Morbida", "Croccante"]},
+            {q: "Quale profumo ti fa venire voglia di assaggiare qualcosa?", options: ["Erbe aromatiche", "Cioccolato"]},
+            {q: "Preferisci assaporare lentamente o gustare d'istinto?", options: ["Lentamente", "D'istinto"]},
+            {q: "Quale tipo di atmosfera ti fa godere di piu' un momento a tavola?", options: ["Romantica", "Divertente"]},
+            {q: "Se dovessi descrivere il tuo comfort food senza nominarlo, come lo racconteresti?", options: ["Caldo e avvolgente", "Croccante e goloso"]},
+            {q: "Qual e' un dettaglio che rende speciale un momento condiviso mentre si mangia?", options: ["La compagnia", "La musica"]}
+        ],
+        2: [
+            {q: "Qual e' la sensazione che cerchi quando vuoi staccare?", options: ["Relax totale", "Ricarica energia"]},
+            {q: "Preferisci silenzio totale o un sottofondo leggero?", options: ["Silenzio", "Sottofondo"]},
+            {q: "Quale temperatura ti fa stare meglio?", options: ["Calda", "Fresca"]},
+            {q: "Qual e' un gesto che ti fa sentire coccolata?", options: ["Massaggio", "Bagno caldo"]},
+            {q: "Cosa ti aiuta a liberare la mente?", options: ["Meditazione", "Musica"]},
+            {q: "Qual e' un odore che ti rilassa?", options: ["Lavanda", "Candele profumate"]},
+            {q: "Preferisci luce soffusa o naturale?", options: ["Soffusa", "Naturale"]},
+            {q: "Cosa significa per te prendersi cura di se?", options: ["Tempo per me", "Rituali di benessere"]}
+        ]
+    };
+
+    let currentPath = [];
+    let currentIndex = 0;
+
+    function startPath(pathNumber) {
+        currentPath = paths[pathNumber];
+        currentIndex = 0;
+        document.getElementById('start').style.display = 'none';
+        document.getElementById('question').style.display = 'block';
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const q = currentPath[currentIndex];
+        document.getElementById('questionText').textContent = q.q;
+
+        const optionsDiv = document.getElementById('options');
+        optionsDiv.innerHTML = '';
+        q.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.textContent = opt;
+            btn.onclick = () => nextQuestion();
+            optionsDiv.appendChild(btn);
+        });
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < currentPath.length) {
+            showQuestion();
+        } else {
+            // Fine percorso: mostra testo con pulsante per sorpresa
+            document.getElementById('question').style.display = 'none';
+            const finalDiv = document.createElement('div');
+            finalDiv.id = 'finalMessage';
+            finalDiv.innerHTML = `
+                <p>Queste domande ti hanno dato qualche indizio? No? Va bene, clicca qui per scoprire la tua sorpresa</p>
+                <button onclick="showSurprise()">Scopri sorpresa</button>
+            `;
+            document.getElementById('container').appendChild(finalDiv);
+        }
+    }
+
+    function showSurprise() {
+        // Nascondi tutto tranne la sorpresa
+        document.getElementById('title').style.display = 'none';
+        const finalDiv = document.getElementById('finalMessage');
+        if(finalDiv) finalDiv.style.display = 'none';
+        document.getElementById('surprise').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
